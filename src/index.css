@@ -1,185 +1,141 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* --hue follows the chord being played; registering it lets it animate */
+@property --hue {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 265;
+}
 
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --hue: 265;
+  transition: --hue 1.1s ease;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  color: #ffffff;
+  background: #0b0716;
+  color: #f4f1ff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Combo animation */
-@keyframes combo-float {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(-50%, -60%) scale(1.2);
-  }
-  80% {
-    opacity: 1;
-    transform: translate(-50%, -100%) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -120%) scale(0.8);
-  }
+.accent {
+  color: hsl(var(--hue) 95% 72%);
+}
+.accent-bg {
+  background: hsl(var(--hue) 90% 65%);
+}
+.gradient-text {
+  background: linear-gradient(100deg, hsl(var(--hue) 95% 72%), hsl(calc(var(--hue) + 60) 95% 70%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.animate-combo-float {
-  animation: combo-float 1.5s ease-out forwards;
+.glass {
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(14px);
 }
 
-/* Typing character pop animation */
-@keyframes char-pop {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(1);
-  }
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.45;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, -4vh) scale(1.15); }
+  100% { transform: translate(-5vw, 5vh) scale(0.95); }
 }
 
-.animate-char-pop {
-  animation: char-pop 0.15s ease-out;
+.caret {
+  position: absolute;
+  width: 3px;
+  border-radius: 3px;
+  background: hsl(var(--hue) 95% 72%);
+  box-shadow: 0 0 12px hsl(var(--hue) 95% 65%), 0 0 24px hsl(var(--hue) 95% 60% / 0.6);
+  transition: left 90ms ease-out, top 120ms ease-out;
+}
+.caret.blink {
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
-/* Subtle impact pulse for correct key presses */
-@keyframes practice-hit {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 rgba(52, 211, 153, 0);
-  }
-  50% {
-    transform: scale(1.01);
-    box-shadow: 0 0 24px rgba(52, 211, 153, 0.12);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 rgba(52, 211, 153, 0);
-  }
+.ch-correct {
+  color: #fdfcff;
+  text-shadow: 0 0 14px hsl(var(--hue) 90% 70% / 0.35);
+}
+.ch-wrong {
+  color: #ff5f7e;
+}
+.ch-extra {
+  color: #c43a5a;
+}
+.word-missed {
+  text-decoration: underline wavy #ff5f7e80;
+  text-underline-offset: 6px;
+}
+.pulse-word {
+  animation: pulse 260ms ease-out;
+}
+@keyframes pulse {
+  0% { text-shadow: 0 0 22px hsl(var(--hue) 95% 70%); }
+  100% { text-shadow: none; }
 }
 
-.animate-practice-hit {
-  animation: practice-hit 0.18s ease-out;
+.chip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  color: rgb(255 255 255 / 0.5);
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.chip:hover {
+  color: rgb(255 255 255 / 0.9);
+}
+.chip.on {
+  color: hsl(var(--hue) 95% 75%);
+  background: hsl(var(--hue) 90% 60% / 0.14);
 }
 
-/* Red flash for typing mistakes */
-@keyframes practice-error {
-  0% {
-    box-shadow: 0 0 0 rgba(248, 113, 113, 0);
-  }
-  40% {
-    box-shadow: 0 0 28px rgba(248, 113, 113, 0.2);
-  }
-  100% {
-    box-shadow: 0 0 0 rgba(248, 113, 113, 0);
-  }
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.35rem;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.12);
 }
 
-.animate-practice-error {
-  animation: practice-error 0.28s ease-out;
+input[type='range'] {
+  accent-color: hsl(var(--hue) 90% 65%);
 }
 
-/* Shake animation for errors */
-@keyframes shake {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(4px);
-  }
+.fade-in {
+  animation: fadein 0.35s ease-out;
+}
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
-.animate-shake {
-  animation: shake 0.3s ease-out;
-}
-
-/* Glow animation for streaks */
-@keyframes glow-pulse {
-  0%, 100% {
-    box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(99, 102, 241, 0.8), 0 0 60px rgba(99, 102, 241, 0.4);
-  }
-}
-
-.animate-glow-pulse {
-  animation: glow-pulse 1s ease-in-out infinite;
-}
-
-/* Ripple for pressed virtual keyboard keys */
-@keyframes key-ripple {
-  0% {
-    opacity: 0.8;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.2);
-  }
-}
-
-.animate-key-ripple {
-  animation: key-ripple 0.22s ease-out;
-}
-
-/* Small pulse for finger suggestion dots */
-@keyframes finger-hint {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.25);
-  }
-}
-
-.animate-finger-hint {
-  animation: finger-hint 0.8s ease-in-out infinite;
-}
-
-/* Focused practice mode pill glow */
-@keyframes drill-glow {
-  0%, 100% {
-    box-shadow: 0 0 0 rgba(129, 140, 248, 0.12);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(129, 140, 248, 0.35);
-  }
-}
-
-.animate-drill-glow {
-  animation: drill-glow 2.2s ease-in-out infinite;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+@media (prefers-reduced-motion: reduce) {
+  .blob, .caret, .fade-in, .pulse-word { animation: none !important; transition: none !important; }
 }

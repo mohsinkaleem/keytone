@@ -1,59 +1,27 @@
 # Keytone
 
-A typing practice app that turns your keystrokes into music. Every correct character plays a harmonious note, while errors create discordant sounds - making typing practice both fun and immersive.
+A typing practice app where every keystroke plays music. Correct letters sing notes from the current chord, each space moves the harmony to the next chord with a bass note, and mistakes make a soft dissonant blip.
 
 ## Features
 
-### Typing Practice
-- **40+ sample texts** across 6 categories: Quotes, Prose, Poetry, Code, Pangrams, Facts
-- **Universes** - Create custom collections from your own documents
-- **Multi-format Ingestion** - Upload `.txt`, `.epub` ebooks, and `.md` files
-- **Robust Text Parsing** - Smart chunking and cleaning for a seamless typing experience
-- **Custom Texts** - Add and practice your own favorite snippets
-- **Auto-start** - Just start typing, no clicks needed
-- **Word-Aware Wrapping** - Clean text display that prevents splitting words across lines
-- **Real-time feedback** - Green for correct, red for errors
-- **Progress tracking** - See your WPM, accuracy, and streak
+- **Modes:** time (15/30/60/120s), words (10/25/50/100), and quotes, with optional punctuation and numbers
+- **Moods:** Bright Pop, Dreamy, Melancholy, Jazzy, and Pentatonic, each with its own key, progression, and color palette
+- **Instruments:** Piano, Marimba, Kalimba, Bells, Synth Pluck, and Glass Keys, all synthesized with Web Audio (no samples)
+- **Optional ambient pad**, plus reverb and volume controls
+- **Stats:** WPM, raw WPM, accuracy, consistency, character breakdown, and a per-second chart
+- **Replay your melody:** hear the piece you just typed
+- **History:** personal bests per mode, a progress chart, and recent runs, all stored in localStorage
+- **Visuals:** the background hue follows the chord, notes float up from the caret, and a spectrum visualizer runs along the bottom
 
-### Musical Feedback
-- Correct keystrokes play melodic notes
-- Errors play discordant sounds
-- Completion triggers a celebratory chord
-- **Sound Themes**: Piano, Synth, Retro, Marimba, Bells, Strings, Typewriter
-- **Typewriter Variants**: Classic, Thock, Clicky (with dedicated spacebar thud)
-- **Musical Harmony**: Choose between Pop, Classic, Jazz, Blues, or Ambient progressions
+## How the music works
 
-### User Interface
-- **Clean & Modern Layout**: Redesigned header and settings for minimal clutter
-- **Intelligent Focus**: Modal dialogs correctly handle text input without triggering background shortcuts
-- **Compact Virtual Keyboard**: On-screen reference with highlighting that adapts to screen size
-- **Audio Visualizer**: Real-time visual representation of your music
-- **Timed Modes**: Challenge yourself with 30s, 60s, or 120s sessions
-- **Achievement System**: Unlock milestones as you improve your typing skills
+Each letter always moves the melody by the same step through the chord's notes, so repeated words turn into small motifs. Fast typing plays softer, and the first letter of each word gets an accent. See `src/audio/harmony.ts`.
 
-### Score System
-- +10 points per correct character
-- Streak multipliers: 2x at 10, 3x at 25, 5x at 50, 10x at 100
-- -5 penalty for errors
-- Accuracy bonus: +500 (≥95%), +250 (≥90%), +100 (≥85%)
-- Speed bonus: +500 (≥80 WPM), +250 (≥60 WPM), +100 (≥40 WPM)
-
-### Keyboard Shortcuts
-- `Tab` - Get a new random text
-- `Esc` - Restart current text
-
-## Quick Start
+## Run
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Tech Stack
-- React + TypeScript
-- Vite
-- Tailwind CSS
-- Web Audio API
-
-### !important
-Use playwright-cli to test the app at the end if needed
+Shortcuts: `Tab` starts a new test, `Esc` restarts the same text, and `Ctrl`/`Alt` + `Backspace` deletes a word.
