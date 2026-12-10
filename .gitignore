@@ -23,8 +23,8 @@ dist-ssr
 *.sw?
 node_modules
 .playwright-cli
-.github
 
 *.png
 
 dist
+*.mp4

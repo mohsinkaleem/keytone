@@ -88,7 +88,7 @@ export default function App() {
           }}
           className="flex items-center gap-2"
         >
-          <img src="/favicon.svg" alt="" className="h-8 w-8" />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8" />
           <span className="gradient-text text-2xl font-extrabold tracking-tight">keytone</span>
         </button>
         <nav className={`flex flex-wrap items-center gap-1 text-sm transition-opacity ${running ? 'opacity-20 hover:opacity-100' : ''}`}>
